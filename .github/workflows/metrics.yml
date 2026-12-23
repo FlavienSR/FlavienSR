@@ -21,5 +21,17 @@ jobs:
           base: ""
           plugin_isocalendar: yes
           plugin_isocalendar_duration: full-year
-          config_theme: tokyonight
           config_display: large
+          extras_css: |
+            h2, h3 {
+              color: #70a5fd;
+            }
+          extras_js: |
+            for (const {a, b} of [
+              {a: "#ebedf0", b: "#292e42"},
+              {a: "#9be9a8", b: "#33467c"},
+              {a: "#40c463", b: "#3e5faa"},
+              {a: "#30a14e", b: "#5a86e0"},
+              {a: "#216e39", b: "#7aa2f7"},
+            ])
+            document.querySelectorAll(`svg g [fill="${a}"]`).forEach(node => node.setAttribute("fill", b))
